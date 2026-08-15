@@ -1,18 +1,3 @@
-import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
-import SortDropdown from "./SortDropdown";
-import ViewDropdown from "./ViewDropdown";
-import { TFunction } from "i18next";
-import BulkDeleteLinksModal from "./ModalContent/BulkDeleteLinksModal";
-import BulkEditLinksModal from "./ModalContent/BulkEditLinksModal";
-import { useRouter } from "next/router";
-import useLinkStore from "@/store/links";
-import {
-  LinkIncludingShortenedCollectionAndTags,
-  Sort,
-  ViewMode,
-} from "@linkwarden/types/global";
-import { useArchiveAction, useBulkDeleteLinks } from "@linkwarden/router/links";
-import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -20,7 +5,22 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import useLinkStore from "@/store/links";
+import { useArchiveAction, useBulkDeleteLinks } from "@linkwarden/router/links";
+import {
+  LinkIncludingShortenedCollectionAndTags,
+  Sort,
+  ViewMode,
+} from "@linkwarden/types/global";
+import { TFunction } from "i18next";
+import { useRouter } from "next/router";
+import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import ConfirmationModal from "./ConfirmationModal";
+import BulkDeleteLinksModal from "./ModalContent/BulkDeleteLinksModal";
+import BulkEditLinksModal from "./ModalContent/BulkEditLinksModal";
+import SortDropdown from "./SortDropdown";
+import ViewDropdown from "./ViewDropdown";
 
 type Props = {
   children: React.ReactNode;
@@ -237,18 +237,20 @@ const LinkListOptions = ({
       {bulkDeleteLinksModal && (
         <BulkDeleteLinksModal
           onClose={() => {
+            // Fermeture sans validation : on reste en mode édition.
             setBulkDeleteLinksModal(false);
-            setEditMode?.(false);
           }}
+          onSuccess={() => setEditMode?.(false)}
         />
       )}
 
       {bulkEditLinksModal && (
         <BulkEditLinksModal
           onClose={() => {
+            // Fermeture sans validation : on reste en mode édition pour continuer à sélectionner/modifier d'autres liens.
             setBulkEditLinksModal(false);
-            setEditMode?.(false);
           }}
+          onSuccess={() => setEditMode?.(false)}
         />
       )}
 
