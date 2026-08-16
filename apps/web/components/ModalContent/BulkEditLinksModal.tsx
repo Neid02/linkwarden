@@ -109,7 +109,11 @@ export default function BulkEditLinksModal({ onClose, onSuccess }: Props) {
       </div>
 
       <div className="flex justify-end items-center mt-5">
-        <Button variant="primary" onClick={submit}>
+        <Button
+          variant="primary"
+          onClick={submit}
+          data-testid="bulk-edit-submit"
+        >
           {t("save_changes")}
         </Button>
       </div>

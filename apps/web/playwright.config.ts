@@ -1,6 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 import path from "path";
-import "dotenv/config.js";
+import dotenv from "dotenv";
+
+// Charge le .env de l'e2e (au lieu du .env du cwd)
+dotenv.config({ path: path.join(__dirname, "e2e/.env") });
 
 export const STORAGE_STATE = path.join(__dirname, "playwright/.auth/user.json");
 /**
@@ -40,13 +43,13 @@ export default defineConfig({
     {
       name: "chromium dashboard",
       dependencies: ["setup dashboard"],
-      testMatch: "dashboard/*.spec.ts",
+      testMatch: "tests/dashboard/*.spec.ts",
       use: { ...devices["Desktop Chrome"], storageState: STORAGE_STATE },
     },
     {
       name: "chromium public",
       dependencies: ["setup public"],
-      testMatch: "public/*.spec.ts",
+      testMatch: "tests/public/*.spec.ts",
       use: { ...devices["Desktop Chrome"] },
     },
 

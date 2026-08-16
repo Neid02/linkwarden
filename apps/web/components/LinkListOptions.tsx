@@ -128,6 +128,7 @@ const LinkListOptions = ({
                 <Button
                   variant="ghost"
                   size="icon"
+                  data-testid="edit-mode-toggle"
                   onClick={() => {
                     setEditMode(!editMode);
                     clearSelected();
@@ -152,11 +153,15 @@ const LinkListOptions = ({
       </div>
 
       {links && editMode && links.length > 0 && (
-        <div className="w-full flex justify-between items-center min-h-[32px]">
+        <div
+          className="w-full flex justify-between items-center min-h-[32px]"
+          data-testid="edit-mode-toolbar"
+        >
           <div className="flex gap-3 ml-3">
             <input
               type="checkbox"
               className="checkbox checkbox-primary"
+              data-testid="select-all-checkbox"
               onChange={() => handleSelectAll()}
               checked={selectionCount === links.length && links.length > 0}
             />
@@ -179,6 +184,7 @@ const LinkListOptions = ({
                   <Button
                     variant="ghost"
                     size="icon"
+                    data-testid="bulk-refresh-button"
                     onClick={() => setBulkRefreshPreservationsModal(true)}
                     disabled={selectionCount === 0}
                   >
@@ -198,6 +204,7 @@ const LinkListOptions = ({
                     onClick={() => setBulkEditLinksModal(true)}
                     variant="ghost"
                     size="icon"
+                    data-testid="bulk-edit-button"
                     disabled={selectionCount === 0}
                   >
                     <i className="bi-pencil-square" />
@@ -220,6 +227,7 @@ const LinkListOptions = ({
                     }}
                     variant="ghost"
                     size="icon"
+                    data-testid="bulk-delete-button"
                     disabled={selectionCount === 0}
                   >
                     <i className="bi-trash text-error" />
