@@ -1,20 +1,21 @@
-import React, { useState } from "react";
 import CollectionSelection from "@/components/InputSelect/CollectionSelection";
 import TagSelection from "@/components/InputSelect/TagSelection";
 import useLinkStore from "@/store/links";
+import { useBulkEditLinks } from "@linkwarden/router/links";
 import { LinkIncludingShortenedCollectionAndTags } from "@linkwarden/types/global";
+import { useTranslation } from "next-i18next";
+import { useState } from "react";
 import toast from "react-hot-toast";
 import Modal from "../Modal";
-import { useTranslation } from "next-i18next";
-import { useBulkEditLinks } from "@linkwarden/router/links";
 import { Button } from "../ui/button";
 import { Separator } from "../ui/separator";
 
 type Props = {
   onClose: Function;
+  onSuccess?: Function;
 };
 
-export default function BulkEditLinksModal({ onClose }: Props) {
+export default function BulkEditLinksModal({ onClose, onSuccess }: Props) {
   const { t } = useTranslation();
   const { selectedIds, clearSelected, selectionCount } = useLinkStore();
   const [submitLoader, setSubmitLoader] = useState(false);
@@ -60,6 +61,7 @@ export default function BulkEditLinksModal({ onClose }: Props) {
             } else {
               clearSelected();
               onClose();
+              onSuccess?.();
               toast.success(t("updated"));
             }
           },
@@ -107,7 +109,11 @@ export default function BulkEditLinksModal({ onClose }: Props) {
       </div>
 
       <div className="flex justify-end items-center mt-5">
-        <Button variant="primary" onClick={submit}>
+        <Button
+          variant="primary"
+          onClick={submit}
+          data-testid="bulk-edit-submit"
+        >
           {t("save_changes")}
         </Button>
       </div>

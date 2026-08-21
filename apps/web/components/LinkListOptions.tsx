@@ -1,18 +1,3 @@
-import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
-import SortDropdown from "./SortDropdown";
-import ViewDropdown from "./ViewDropdown";
-import { TFunction } from "i18next";
-import BulkDeleteLinksModal from "./ModalContent/BulkDeleteLinksModal";
-import BulkEditLinksModal from "./ModalContent/BulkEditLinksModal";
-import { useRouter } from "next/router";
-import useLinkStore from "@/store/links";
-import {
-  LinkIncludingShortenedCollectionAndTags,
-  Sort,
-  ViewMode,
-} from "@linkwarden/types/global";
-import { useArchiveAction, useBulkDeleteLinks } from "@linkwarden/router/links";
-import toast from "react-hot-toast";
 import { Button } from "@/components/ui/button";
 import {
   Tooltip,
@@ -20,7 +5,22 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import useLinkStore from "@/store/links";
+import { useArchiveAction, useBulkDeleteLinks } from "@linkwarden/router/links";
+import {
+  LinkIncludingShortenedCollectionAndTags,
+  Sort,
+  ViewMode,
+} from "@linkwarden/types/global";
+import { TFunction } from "i18next";
+import { useRouter } from "next/router";
+import React, { Dispatch, SetStateAction, useEffect, useState } from "react";
+import toast from "react-hot-toast";
 import ConfirmationModal from "./ConfirmationModal";
+import BulkDeleteLinksModal from "./ModalContent/BulkDeleteLinksModal";
+import BulkEditLinksModal from "./ModalContent/BulkEditLinksModal";
+import SortDropdown from "./SortDropdown";
+import ViewDropdown from "./ViewDropdown";
 
 type Props = {
   children: React.ReactNode;
@@ -128,6 +128,7 @@ const LinkListOptions = ({
                 <Button
                   variant="ghost"
                   size="icon"
+                  data-testid="edit-mode-toggle"
                   onClick={() => {
                     setEditMode(!editMode);
                     clearSelected();
@@ -152,11 +153,15 @@ const LinkListOptions = ({
       </div>
 
       {links && editMode && links.length > 0 && (
-        <div className="w-full flex justify-between items-center min-h-[32px]">
+        <div
+          className="w-full flex justify-between items-center min-h-[32px]"
+          data-testid="edit-mode-toolbar"
+        >
           <div className="flex gap-3 ml-3">
             <input
               type="checkbox"
               className="checkbox checkbox-primary"
+              data-testid="select-all-checkbox"
               onChange={() => handleSelectAll()}
               checked={selectionCount === links.length && links.length > 0}
             />
@@ -179,6 +184,7 @@ const LinkListOptions = ({
                   <Button
                     variant="ghost"
                     size="icon"
+                    data-testid="bulk-refresh-button"
                     onClick={() => setBulkRefreshPreservationsModal(true)}
                     disabled={selectionCount === 0}
                   >
@@ -198,6 +204,7 @@ const LinkListOptions = ({
                     onClick={() => setBulkEditLinksModal(true)}
                     variant="ghost"
                     size="icon"
+                    data-testid="bulk-edit-button"
                     disabled={selectionCount === 0}
                   >
                     <i className="bi-pencil-square" />
@@ -220,6 +227,7 @@ const LinkListOptions = ({
                     }}
                     variant="ghost"
                     size="icon"
+                    data-testid="bulk-delete-button"
                     disabled={selectionCount === 0}
                   >
                     <i className="bi-trash text-error" />
@@ -237,18 +245,20 @@ const LinkListOptions = ({
       {bulkDeleteLinksModal && (
         <BulkDeleteLinksModal
           onClose={() => {
+            // Fermeture sans validation : on reste en mode édition.
             setBulkDeleteLinksModal(false);
-            setEditMode?.(false);
           }}
+          onSuccess={() => setEditMode?.(false)}
         />
       )}
 
       {bulkEditLinksModal && (
         <BulkEditLinksModal
           onClose={() => {
+            // Fermeture sans validation : on reste en mode édition pour continuer à sélectionner/modifier d'autres liens.
             setBulkEditLinksModal(false);
-            setEditMode?.(false);
           }}
+          onSuccess={() => setEditMode?.(false)}
         />
       )}
 

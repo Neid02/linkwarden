@@ -1,17 +1,17 @@
-import React from "react";
-import useLinkStore from "@/store/links";
-import Modal from "../Modal";
 import { Button } from "@/components/ui/button";
-import { useTranslation } from "next-i18next";
+import useLinkStore from "@/store/links";
 import { useBulkDeleteLinks } from "@linkwarden/router/links";
+import { useTranslation } from "next-i18next";
 import toast from "react-hot-toast";
+import Modal from "../Modal";
 import { Separator } from "../ui/separator";
 
 type Props = {
   onClose: Function;
+  onSuccess?: Function;
 };
 
-export default function BulkDeleteLinksModal({ onClose }: Props) {
+export default function BulkDeleteLinksModal({ onClose, onSuccess }: Props) {
   const { t } = useTranslation();
   const { selectedIds, clearSelected, selectionCount } = useLinkStore();
 
@@ -30,6 +30,7 @@ export default function BulkDeleteLinksModal({ onClose }: Props) {
         } else {
           clearSelected();
           onClose();
+          onSuccess?.();
           toast.success(t("deleted"));
         }
       },
@@ -62,7 +63,12 @@ export default function BulkDeleteLinksModal({ onClose }: Props) {
 
         <p>{t("shift_key_tip")}</p>
 
-        <Button className="ml-auto" variant="destructive" onClick={deleteLink}>
+        <Button
+          className="ml-auto"
+          variant="destructive"
+          onClick={deleteLink}
+          data-testid="bulk-delete-confirm"
+        >
           <i className="bi-trash text-xl" />
           {t("delete")}
         </Button>
