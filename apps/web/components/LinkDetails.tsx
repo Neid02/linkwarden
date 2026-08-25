@@ -1,42 +1,43 @@
-import React, { useEffect, useState } from "react";
-import {
-  LinkIncludingShortenedCollectionAndTags,
-  ArchivedFormat,
-} from "@linkwarden/types/global";
-import Link from "next/link";
-import {
-  atLeastOneFormatAvailable,
-  formatAvailable,
-  isPreservationPending,
-} from "@linkwarden/lib/formatStats";
 import PreservedFormatRow from "@/components/PreserverdFormatRow";
-import getPublicUserData from "@/lib/client/getPublicUserData";
-import { useTranslation } from "next-i18next";
-import { BeatLoader } from "react-spinners";
-import { useUser } from "@linkwarden/router/user";
-import { useUpdateLink, useUpdateFile } from "@linkwarden/router/links";
-import LinkIcon from "./LinkViews/LinkComponents/LinkIcon";
-import CopyButton from "./CopyButton";
-import { useRouter } from "next/router";
-import Icon from "./Icon";
-import { IconWeight } from "@phosphor-icons/react";
-import Image from "next/image";
-import clsx from "clsx";
-import toast from "react-hot-toast";
-import CollectionSelection from "./InputSelect/CollectionSelection";
-import TagSelection from "./InputSelect/TagSelection";
-import unescapeString from "@/lib/client/unescapeString";
-import IconPopover from "./IconPopover";
-import TextInput from "./TextInput";
-import usePermissions from "@/hooks/usePermissions";
-import oklchVariableToHex from "@/lib/client/oklchVariableToHex";
-import { Button } from "./ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import usePermissions from "@/hooks/usePermissions";
+import getPublicUserData from "@/lib/client/getPublicUserData";
+import oklchVariableToHex from "@/lib/client/oklchVariableToHex";
+import unescapeString from "@/lib/client/unescapeString";
+import {
+  atLeastOneFormatAvailable,
+  formatAvailable,
+  isPreservationPending,
+} from "@linkwarden/lib/formatStats";
+import { useUpdateFile, useUpdateLink } from "@linkwarden/router/links";
+import { useUser } from "@linkwarden/router/user";
+import {
+  ArchivedFormat,
+  LinkIncludingShortenedCollectionAndTags,
+} from "@linkwarden/types/global";
+import { IconWeight } from "@phosphor-icons/react";
+import clsx from "clsx";
+import { useTranslation } from "next-i18next";
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import toast from "react-hot-toast";
+import { BeatLoader } from "react-spinners";
+import CollectionPath from "./CollectionPath";
+import CopyButton from "./CopyButton";
+import Icon from "./Icon";
+import IconPopover from "./IconPopover";
+import CollectionSelection from "./InputSelect/CollectionSelection";
+import TagSelection from "./InputSelect/TagSelection";
+import LinkIcon from "./LinkViews/LinkComponents/LinkIcon";
+import TextInput from "./TextInput";
+import { Button } from "./ui/button";
 import { Separator } from "./ui/separator";
 
 type Props = {
@@ -353,9 +354,12 @@ export default function LinkDetails({
                       ? `/public/collections/${link.collection.id}`
                       : `/collections/${link.collection.id}`
                   }
-                  className="rounded-md p-2 bg-base-200 border border-base-200 hide-scrollbar overflow-x-auto whitespace-nowrap flex justify-between items-center gap-2 pr-14"
+                  className="rounded-md p-2 bg-base-200 border border-base-200 flex items-center gap-2 pr-14 overflow-hidden"
                 >
-                  <p>{link.collection.name}</p>
+                  <CollectionPath
+                    collectionId={link.collection.id}
+                    className="text-sm text-base-content flex-1 min-w-0"
+                  />
                   <div className="absolute right-0 px-2 bg-base-200">
                     {link.collection.icon ? (
                       <Icon
