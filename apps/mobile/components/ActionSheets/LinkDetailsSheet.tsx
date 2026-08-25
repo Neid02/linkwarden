@@ -1,21 +1,21 @@
-import { type ReactNode } from "react";
+import CollectionPath from "@/components/CollectionPath";
+import { Button } from "@/components/ui/Button";
+import { rawTheme, ThemeName } from "@/lib/colors";
+import useAuthStore from "@/store/auth";
+import useDataStore from "@/store/data";
 import {
-  ActivityIndicator,
-  Linking,
-  Text,
-  TouchableOpacity,
-  View,
-  useWindowDimensions,
-} from "react-native";
-import ActionSheet, {
-  ScrollView,
-  SheetManager,
-  SheetProps,
-} from "react-native-actions-sheet";
-import { decode } from "html-entities";
+  atLeastOneFormatAvailable,
+  formatAvailable,
+  isPreservationPending,
+} from "@linkwarden/lib/formatStats";
+import getOriginalFormat from "@linkwarden/lib/getOriginalFormat";
+import { useGetLink } from "@linkwarden/router/links";
+import {
+  ArchivedFormat,
+  LinkIncludingShortenedCollectionAndTags,
+} from "@linkwarden/types/global";
 import { useRouter } from "expo-router";
-import { useColorScheme } from "nativewind";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { decode } from "html-entities";
 import {
   CalendarDays,
   ChevronRight,
@@ -27,21 +27,22 @@ import {
   Folder,
   Tag,
 } from "lucide-react-native";
-import { Button } from "@/components/ui/Button";
-import { rawTheme, ThemeName } from "@/lib/colors";
-import useAuthStore from "@/store/auth";
-import useDataStore from "@/store/data";
-import { useGetLink } from "@linkwarden/router/links";
+import { useColorScheme } from "nativewind";
+import { type ReactNode } from "react";
 import {
-  atLeastOneFormatAvailable,
-  formatAvailable,
-  isPreservationPending,
-} from "@linkwarden/lib/formatStats";
-import getOriginalFormat from "@linkwarden/lib/getOriginalFormat";
-import {
-  ArchivedFormat,
-  LinkIncludingShortenedCollectionAndTags,
-} from "@linkwarden/types/global";
+  ActivityIndicator,
+  Linking,
+  Text,
+  TouchableOpacity,
+  useWindowDimensions,
+  View,
+} from "react-native";
+import ActionSheet, {
+  ScrollView,
+  SheetManager,
+  SheetProps,
+} from "react-native-actions-sheet";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import SheetHeader from "./SheetHeader";
 
 function SectionLabel({ children }: { children: string }) {
@@ -226,9 +227,19 @@ export default function LinkDetailsSheet(
                   fill={link.collection.color || theme.primary}
                   color={link.collection.color || theme.primary}
                 />
-                <Text numberOfLines={1} className="text-base text-base-content">
-                  {link.collection.name || "Unorganized"}
-                </Text>
+                {link.collection.id ? (
+                  <CollectionPath
+                    collectionId={link.collection.id}
+                    className="text-base text-base-content"
+                  />
+                ) : (
+                  <Text
+                    numberOfLines={1}
+                    className="text-base text-base-content"
+                  >
+                    {"Unorganized"}
+                  </Text>
+                )}
               </View>
               <ChevronRight size={16} color="#6B7280" />
             </Button>

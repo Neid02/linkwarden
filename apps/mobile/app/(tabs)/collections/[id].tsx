@@ -1,14 +1,15 @@
-import { useLinks } from "@linkwarden/router/links";
-import { View, Platform, TouchableOpacity } from "react-native";
-import { Plus } from "lucide-react-native";
-import { SheetManager } from "react-native-actions-sheet";
-import { useColorScheme } from "nativewind";
+import CollectionPath from "@/components/CollectionPath";
+import Links from "@/components/Links";
 import { rawTheme, ThemeName } from "@/lib/colors";
 import useAuthStore from "@/store/auth";
-import { useLocalSearchParams, useNavigation } from "expo-router";
-import React, { useEffect } from "react";
 import { useCollections } from "@linkwarden/router/collections";
-import Links from "@/components/Links";
+import { useLinks } from "@linkwarden/router/links";
+import { useLocalSearchParams, useNavigation } from "expo-router";
+import { Plus } from "lucide-react-native";
+import { useColorScheme } from "nativewind";
+import React, { useEffect } from "react";
+import { Platform, TouchableOpacity, View } from "react-native";
+import { SheetManager } from "react-native-actions-sheet";
 
 export default function LinksScreen() {
   const { auth } = useAuthStore();
@@ -42,7 +43,12 @@ export default function LinksScreen() {
     navigation?.setOptions?.({
       ...(activeCollection?.name
         ? {
-            headerTitle: activeCollection.name,
+            headerTitle: () => (
+              <CollectionPath
+                collectionId={Number(id)}
+                className="text-base font-semibold"
+              />
+            ),
             headerSearchBarOptions: {
               placeholder: `Search ${activeCollection.name}`,
               ...(isIOS26Plus && {

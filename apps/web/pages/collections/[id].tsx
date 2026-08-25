@@ -1,3 +1,32 @@
+import CollectionCard from "@/components/CollectionCard";
+import CollectionPath from "@/components/CollectionPath";
+import Icon from "@/components/Icon";
+import LinkListOptions from "@/components/LinkListOptions";
+import Links from "@/components/LinkViews/Links";
+import DeleteCollectionModal from "@/components/ModalContent/DeleteCollectionModal";
+import EditCollectionModal from "@/components/ModalContent/EditCollectionModal";
+import EditCollectionSharingModal from "@/components/ModalContent/EditCollectionSharingModal";
+import NewCollectionModal from "@/components/ModalContent/NewCollectionModal";
+import NoLinksFound from "@/components/NoLinksFound";
+import PageHeader from "@/components/PageHeader";
+import ProfilePhoto from "@/components/ProfilePhoto";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Separator } from "@/components/ui/separator";
+import usePermissions from "@/hooks/usePermissions";
+import useTheme from "@/hooks/useTheme";
+import MainLayout from "@/layouts/MainLayout";
+import getPublicUserData from "@/lib/client/getPublicUserData";
+import getServerSideProps from "@/lib/client/getServerSideProps";
+import { useCollections } from "@linkwarden/router/collections";
+import { useLinks } from "@linkwarden/router/links";
+import { useUser } from "@linkwarden/router/user";
 import {
   AccountSettings,
   CollectionIncludingMembersAndLinkCount,
@@ -5,38 +34,10 @@ import {
   Sort,
   ViewMode,
 } from "@linkwarden/types/global";
-import { useRouter } from "next/router";
-import React, { ReactElement, useEffect, useState } from "react";
-import MainLayout from "@/layouts/MainLayout";
-import ProfilePhoto from "@/components/ProfilePhoto";
-import usePermissions from "@/hooks/usePermissions";
-import useTheme from "@/hooks/useTheme";
-import NoLinksFound from "@/components/NoLinksFound";
-import getPublicUserData from "@/lib/client/getPublicUserData";
-import EditCollectionModal from "@/components/ModalContent/EditCollectionModal";
-import EditCollectionSharingModal from "@/components/ModalContent/EditCollectionSharingModal";
-import DeleteCollectionModal from "@/components/ModalContent/DeleteCollectionModal";
-import NewCollectionModal from "@/components/ModalContent/NewCollectionModal";
-import getServerSideProps from "@/lib/client/getServerSideProps";
-import { useTranslation } from "next-i18next";
-import LinkListOptions from "@/components/LinkListOptions";
-import { useCollections } from "@linkwarden/router/collections";
-import { useUser } from "@linkwarden/router/user";
-import { useLinks } from "@linkwarden/router/links";
-import Links from "@/components/LinkViews/Links";
-import Icon from "@/components/Icon";
-import CollectionCard from "@/components/CollectionCard";
 import { IconWeight } from "@phosphor-icons/react";
-import PageHeader from "@/components/PageHeader";
-import {
-  DropdownMenu,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-} from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
+import { useTranslation } from "next-i18next";
+import { useRouter } from "next/router";
+import { ReactElement, useEffect, useState } from "react";
 import { NextPageWithLayout } from "../_app";
 
 const Page: NextPageWithLayout = () => {
@@ -124,7 +125,7 @@ const Page: NextPageWithLayout = () => {
     >
       {activeCollection && (
         <div className="flex gap-3 items-start justify-between">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-1 min-w-0">
             {activeCollection.icon ? (
               <Icon
                 icon={activeCollection.icon}
@@ -141,9 +142,10 @@ const Page: NextPageWithLayout = () => {
               />
             )}
 
-            <p className="sm:text-3xl text-2xl w-full py-1 break-words hyphens-auto font-thin">
-              {activeCollection?.name}
-            </p>
+            <CollectionPath
+              collectionId={activeCollection?.id}
+              className="sm:text-3xl text-2xl w-full py-1 break-words hyphens-auto font-thin"
+            />
           </div>
 
           <DropdownMenu>
