@@ -2,7 +2,8 @@
 # Stage 1: Monolith Builder
 # ==============================================================================
 FROM docker.io/rust:1.96-bullseye AS monolith-builder
-RUN set -eux && cargo install --locked monolith
+ARG MONOLITH_VERSION=2.10.1
+RUN set -eux && cargo install --locked monolith@${MONOLITH_VERSION}
 
 # ==============================================================================
 # Stage 2: App Builder (Where the heavy building happens)
@@ -82,6 +83,10 @@ RUN set -eux && \
     playwright install --with-deps chromium-headless-shell && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
+
+# Next.js writes its image-optimizer cache here at runtime; precreate it as
+# world-writable so it also works when the container runs as a non-root user
+RUN mkdir -p apps/web/.next/cache && chmod 777 apps/web/.next/cache
 
 HEALTHCHECK --interval=30s \
             --timeout=5s \
